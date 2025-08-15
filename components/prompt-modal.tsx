@@ -28,22 +28,18 @@ export function PromptModal({ prompt, isOpen, onClose }: PromptModalProps) {
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="glass border-white/20 text-white max-w-4xl max-h-[90vh] overflow-y-auto">
+      <DialogContent className="bg-white/5 backdrop-blur-xl border-white/10 text-white max-w-4xl max-h-[90vh] overflow-y-auto">
         <DialogHeader className="pb-6">
           <div className="flex items-start justify-between">
             <div className="flex-1">
-              <DialogTitle className="text-2xl font-bold mb-3 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+              <DialogTitle className="text-2xl font-bold mb-3 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
                 {prompt.frontmatter.title}
               </DialogTitle>
-              <p className="text-gray-300 text-lg leading-relaxed mb-4">{prompt.frontmatter.description}</p>
+              <p className="text-white/90 text-lg leading-relaxed mb-4">{prompt.frontmatter.description}</p>
 
               <div className="flex flex-wrap gap-2 mb-4">
                 {prompt.frontmatter.categories?.map((category) => (
-                  <Badge
-                    key={category}
-                    variant="outline"
-                    className="border-purple-400/30 text-purple-300 bg-purple-500/10"
-                  >
+                  <Badge key={category} variant="outline" className="border-blue-400/30 text-white bg-blue-500/10">
                     {category}
                   </Badge>
                 ))}
@@ -61,7 +57,7 @@ export function PromptModal({ prompt, isOpen, onClose }: PromptModalProps) {
                 className={`transition-all duration-300 ${
                   copied
                     ? "bg-green-600 hover:bg-green-700"
-                    : "bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
+                    : "bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
                 }`}
               >
                 {copied ? (
@@ -78,14 +74,14 @@ export function PromptModal({ prompt, isOpen, onClose }: PromptModalProps) {
               </Button>
             </div>
 
-            <div className="glass-dark rounded-lg p-6 font-mono text-sm leading-relaxed">
-              <pre className="whitespace-pre-wrap text-gray-200">{prompt.content}</pre>
+            <div className="bg-white/10 backdrop-blur-sm rounded-lg p-6 font-mono text-sm leading-relaxed border border-white/10">
+              <pre className="whitespace-pre-wrap text-white/95">{prompt.content}</pre>
             </div>
           </div>
 
-          <div className="glass-dark rounded-lg p-6">
+          <div className="bg-white/10 backdrop-blur-sm rounded-lg p-6 border border-white/10">
             <h4 className="text-lg font-semibold text-white mb-3">使用建議</h4>
-            <ul className="space-y-2 text-gray-300">
+            <ul className="space-y-2 text-white/80">
               <li>• 根據你的具體需求調整 Prompt 中的參數</li>
               <li>• 可以結合多個 Prompt 來達到更好的效果</li>
               <li>• 建議在使用前先測試並調整語言風格</li>

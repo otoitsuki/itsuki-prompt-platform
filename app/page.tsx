@@ -6,6 +6,7 @@ import { PromptGrid } from "@/components/prompt-grid"
 import { CategoryFilter } from "@/components/category-filter"
 import { getPrompts, getAllCategories } from "@/lib/prompts"
 import type { Prompt } from "@/lib/prompts"
+import { currentTheme } from "@/lib/design-system"
 
 export default function HomePage() {
   const [prompts, setPrompts] = useState<Prompt[]>([])
@@ -42,18 +43,24 @@ export default function HomePage() {
   }
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-[#0a0e27] via-[#1e3a5f] to-[#0a0e27] relative overflow-hidden">
+    <main className={`min-h-screen ${currentTheme.colors.background.primary} relative overflow-hidden`}>
       {/* Background particles effect */}
       <div className="absolute inset-0 opacity-30">
-        <div className="absolute top-20 left-20 w-64 h-64 bg-gradient-to-r from-purple-500/20 to-pink-500/20 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute top-40 right-32 w-48 h-48 bg-gradient-to-r from-orange-500/20 to-purple-500/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
-        <div className="absolute bottom-32 left-1/3 w-56 h-56 bg-gradient-to-r from-pink-500/20 to-orange-500/20 rounded-full blur-3xl animate-pulse delay-2000"></div>
+        <div
+          className={`absolute top-20 left-20 w-64 h-64 ${currentTheme.colors.decorative.particles1} rounded-full blur-3xl animate-pulse`}
+        ></div>
+        <div
+          className={`absolute top-40 right-32 w-48 h-48 ${currentTheme.colors.decorative.particles2} rounded-full blur-3xl animate-pulse delay-1000`}
+        ></div>
+        <div
+          className={`absolute bottom-32 left-1/3 w-56 h-56 ${currentTheme.colors.decorative.particles3} rounded-full blur-3xl animate-pulse delay-2000`}
+        ></div>
       </div>
 
       <div className="relative z-10">
         <HeroSection />
 
-        <div className="container mx-auto px-4 py-12">
+        <div className={`container mx-auto ${currentTheme.spacing.containerPadding}`}>
           <div className="flex flex-col lg:flex-row gap-6 mb-8">
             <CategoryFilter
               categories={availableCategories}
