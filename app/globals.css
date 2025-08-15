@@ -1,0 +1,220 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: oklch(1 0 0); /* 純白背景 */
+  --foreground: oklch(0.25 0.015 240); /* 稍微提亮文字色 */
+  --card: oklch(0.98 0.005 240); /* 更亮的卡片背景 */
+  --card-foreground: oklch(0.3 0.015 240);
+  --popover: oklch(0.995 0.002 240);
+  --popover-foreground: oklch(0.25 0.015 240);
+  --primary: oklch(0.5 0.12 240); /* 稍微提亮主色 */
+  --primary-foreground: oklch(0.99 0.003 240);
+  --secondary: oklch(0.95 0.008 240); /* 更亮的次要色 */
+  --secondary-foreground: oklch(0.35 0.015 240);
+  --muted: oklch(0.96 0.006 240); /* 更亮的靜音色 */
+  --muted-foreground: oklch(0.55 0.008 240);
+  --accent: oklch(0.65 0.18 280); /* 提亮強調色 */
+  --accent-foreground: oklch(0.99 0.003 240);
+  --destructive: oklch(0.6 0.22 27.325);
+  --destructive-foreground: oklch(0.99 0.003 240);
+  --border: oklch(0.92 0.008 240); /* 更淺的邊框 */
+  --input: oklch(0.97 0.006 240);
+  --ring: oklch(0.65 0.12 240);
+  --chart-1: oklch(0.55 0.18 240);
+  --chart-2: oklch(0.65 0.13 280);
+  --chart-3: oklch(0.75 0.08 320);
+  --chart-4: oklch(0.5 0.16 200);
+  --chart-5: oklch(0.6 0.1 260);
+  --radius: 0.75rem; /* 增加圓角 */
+  --sidebar: oklch(0.98 0.004 240);
+  --sidebar-foreground: oklch(0.3 0.015 240);
+  --sidebar-primary: oklch(0.5 0.12 240);
+  --sidebar-primary-foreground: oklch(0.99 0.003 240);
+  --sidebar-accent: oklch(0.95 0.008 240);
+  --sidebar-accent-foreground: oklch(0.35 0.015 240);
+  --sidebar-border: oklch(0.92 0.008 240);
+  --sidebar-ring: oklch(0.65 0.12 240);
+}
+
+.dark {
+  --background: oklch(0.08 0.02 240);
+  --foreground: oklch(0.92 0.01 240);
+  --card: oklch(0.12 0.02 240);
+  --card-foreground: oklch(0.9 0.01 240);
+  --popover: oklch(0.1 0.02 240);
+  --popover-foreground: oklch(0.92 0.01 240);
+  --primary: oklch(0.6 0.2 240);
+  --primary-foreground: oklch(0.08 0.02 240);
+  --secondary: oklch(0.18 0.02 240);
+  --secondary-foreground: oklch(0.9 0.01 240);
+  --muted: oklch(0.16 0.02 240);
+  --muted-foreground: oklch(0.65 0.01 240);
+  --accent: oklch(0.7 0.25 280);
+  --accent-foreground: oklch(0.08 0.02 240);
+  --destructive: oklch(0.5 0.2 20);
+  --destructive-foreground: oklch(0.92 0.01 240);
+  --border: oklch(0.22 0.02 240);
+  --input: oklch(0.16 0.02 240);
+  --ring: oklch(0.6 0.2 240);
+  --chart-1: oklch(0.6 0.25 240);
+  --chart-2: oklch(0.7 0.2 280);
+  --chart-3: oklch(0.8 0.15 320);
+  --chart-4: oklch(0.55 0.22 200);
+  --chart-5: oklch(0.65 0.18 260);
+  --sidebar: oklch(0.1 0.02 240);
+  --sidebar-foreground: oklch(0.9 0.01 240);
+  --sidebar-primary: oklch(0.6 0.2 240);
+  --sidebar-primary-foreground: oklch(0.08 0.02 240);
+  --sidebar-accent: oklch(0.18 0.02 240);
+  --sidebar-accent-foreground: oklch(0.9 0.01 240);
+  --sidebar-border: oklch(0.22 0.02 240);
+  --sidebar-ring: oklch(0.6 0.2 240);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background: linear-gradient(
+      135deg,
+      oklch(1 0 0) 0%,
+      oklch(0.995 0.001 240) 30%,
+      oklch(0.99 0.003 240) 70%,
+      oklch(0.985 0.005 240) 100%
+    );
+    min-height: 100vh;
+  }
+}
+
+/* Custom animations */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(180deg);
+  }
+}
+
+@keyframes float-delayed {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(-180deg);
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(90deg);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-delayed 8s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 10s ease-in-out infinite;
+}
+
+/* Glassmorphism effects */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(96, 165, 250, 0.15);
+  box-shadow: 0 8px 32px rgba(96, 165, 250, 0.08), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+}
+
+.glass-dark {
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* New effects */
+.tech-glow {
+  box-shadow: 0 0 20px rgba(96, 165, 250, 0.15), 0 0 40px rgba(96, 165, 250, 0.03), inset 0 1px 0
+    rgba(255, 255, 255, 0.8);
+}
+
+.ethereal-gradient {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(251, 252, 254, 0.95) 25%,
+    rgba(248, 250, 252, 0.92) 50%,
+    rgba(241, 245, 249, 0.88) 75%,
+    rgba(226, 232, 240, 0.85) 100%
+  );
+}
+
+.floating-particles::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: radial-gradient(circle at 20% 80%, rgba(96, 165, 250, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(59, 130, 246, 0.02) 0%, transparent 50%);
+  pointer-events: none;
+  animation: float 20s ease-in-out infinite;
+}
