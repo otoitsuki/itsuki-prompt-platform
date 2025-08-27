@@ -58,7 +58,7 @@ Before generating slides, analyze the content structure:
 
 <output_format>
 Structure as follows:
-```markdown
+\`\`\`markdown
 # [Presentation Title]
 
 ---
@@ -77,13 +77,13 @@ Structure as follows:
 
 ---
 [Continue pattern...]
-```
+\`\`\`
 </output_format>
 
 <examples>
 For input about "Introduction to Machine Learning":
 
-```markdown
+\`\`\`markdown
 # AI 學習入門
 
 ---
@@ -106,5 +106,5 @@ For input about "Introduction to Machine Learning":
 # 三類型
 
 **Speaker Notes:** 機器學習主要分為三種類型：監督式學習、非監督式學習，以及強化學習。每種都有不同的應用場景。
-```
+\`\`\`
 </examples>

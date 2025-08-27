@@ -5,37 +5,53 @@ import { HeroSection } from "@/components/hero-section"
 import { PromptGrid } from "@/components/prompt-grid"
 import { CategoryFilter } from "@/components/category-filter"
 import type { Prompt } from "@/lib/prompts"
+import { getAllCategories } from "@/lib/prompts"
 import { currentTheme } from "@/lib/design-system"
 
-interface HomePageProps {
-  initialPrompts: Prompt[]
-  initialCategories: string[]
-}
-
-export function HomePage({ initialPrompts, initialCategories }: HomePageProps) {
+// Removed props interface since we'll fetch data from API
+export function HomePage() {
   const [mounted, setMounted] = useState(false)
-  const [prompts] = useState<Prompt[]>(initialPrompts)
-  const [availableCategories] = useState<string[]>(initialCategories)
+  const [prompts, setPrompts] = useState<Prompt[]>([])
+  const [availableCategories, setAvailableCategories] = useState<string[]>([])
   const [selectedCategories, setSelectedCategories] = useState<string[]>([])
-  const [filteredPrompts, setFilteredPrompts] = useState<Prompt[]>(initialPrompts)
+  const [filteredPrompts, setFilteredPrompts] = useState<Prompt[]>([])
+  const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     setMounted(true)
+    fetchPrompts()
   }, [])
 
-  useEffect(() => {
-    if (selectedCategories.length === 0) {
-      setFilteredPrompts(prompts)
-    } else {
-      const filtered = prompts.filter((prompt) =>
-        prompt.frontmatter.categories?.some((category) => selectedCategories.includes(category)),
-      )
-      setFilteredPrompts(filtered)
+  // Function to fetch prompts from API
+  const fetchPrompts = async () => {
+    try {
+      const response = await fetch("/api/prompts")
+      const data = await response.json()
+      setPrompts(data)
+      setFilteredPrompts(data)
+      setAvailableCategories(getAllCategories(data))
+    } catch (error) {
+      console.error("Error fetching prompts:", error)
+    } finally {
+      setLoading(false)
     }
-  }, [selectedCategories, prompts])
+  }
 
   const handleCategoryChange = (categories: string[]) => {
     setSelectedCategories(categories)
+  }
+
+  if (loading) {
+    return (
+      <main className={`min-h-screen ${currentTheme.colors.background.primary} relative overflow-hidden`}>
+        <div className="flex items-center justify-center min-h-screen">
+          <div className="text-center">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600 mx-auto mb-4"></div>
+            <p className="text-gray-600">載入中...</p>
+          </div>
+        </div>
+      </main>
+    )
   }
 
   return (
