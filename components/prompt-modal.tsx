@@ -83,16 +83,6 @@ export function PromptModal({ prompt, isOpen, onClose }: PromptModalProps) {
               <pre className="whitespace-pre-wrap text-slate-800">{prompt.content}</pre>
             </div>
           </div>
-
-          <div className="bg-purple-50/80 backdrop-blur-sm rounded-lg p-6 border border-purple-200/50">
-            <h4 className="text-lg font-semibold text-slate-700 mb-3">使用建議</h4>
-            <ul className="space-y-2 text-slate-600">
-              <li>• 根據你的具體需求調整 Prompt 中的參數</li>
-              <li>• 可以結合多個 Prompt 來達到更好的效果</li>
-              <li>• 建議在使用前先測試並調整語言風格</li>
-              <li>• 記得根據不同的 AI 模型調整 Prompt 格式</li>
-            </ul>
-          </div>
         </div>
       </DialogContent>
     </Dialog>

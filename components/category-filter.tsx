@@ -34,7 +34,6 @@ export function CategoryFilter({ categories, selectedCategories = [], onCategory
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h3 className={`text-lg font-semibold ${getThemeClass("colors.text.primary")}`}>分類篩選</h3>
         {selected.length > 0 && (
           <Button
             variant="ghost"

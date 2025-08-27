@@ -4,38 +4,41 @@ import { useState, useEffect } from "react"
 import { currentTheme } from "@/lib/design-system"
 
 export function HeroSection() {
-  const [typedText, setTypedText] = useState("")
+  const [mounted, setMounted] = useState(false)
+  const [typedText, setTypedText] = useState("Explore")
   const [currentIndex, setCurrentIndex] = useState(0)
   const [isDeleting, setIsDeleting] = useState(false)
-  const phrases = ["Discover", "Copy", "Create", "Share"]
+  const phrases = ["Explore", "Copy", "Enjoy"]
 
   useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  useEffect(() => {
+    if (!mounted) return
+
     const currentPhrase = phrases[currentIndex]
 
     if (!isDeleting && typedText.length < currentPhrase.length) {
-      // 正在打字
       const timeout = setTimeout(() => {
         setTypedText(currentPhrase.slice(0, typedText.length + 1))
       }, 100)
       return () => clearTimeout(timeout)
     } else if (!isDeleting && typedText.length === currentPhrase.length) {
-      // 打字完成，等待後開始刪除
       const timeout = setTimeout(() => {
         setIsDeleting(true)
       }, 2000)
       return () => clearTimeout(timeout)
     } else if (isDeleting && typedText.length > 0) {
-      // 正在刪除
       const timeout = setTimeout(() => {
         setTypedText(typedText.slice(0, -1))
       }, 50)
       return () => clearTimeout(timeout)
     } else if (isDeleting && typedText.length === 0) {
-      // 刪除完成，切換到下一個短語
       setIsDeleting(false)
       setCurrentIndex((prev) => (prev + 1) % phrases.length)
     }
-  }, [typedText, currentIndex, isDeleting, phrases])
+  }, [typedText, currentIndex, isDeleting, mounted, phrases])
 
   return (
     <section className={`relative flex items-center justify-center text-center ${currentTheme.spacing.sectionPadding}`}>
@@ -54,15 +57,15 @@ export function HeroSection() {
 
       <div className="relative z-10 max-w-4xl mx-auto">
         <div>
-          <h1 className={`text-6xl md:text-8xl font-bold mb-6 ${currentTheme.colors.text.gradient}`}>Prompt</h1>
-          <h2 className={`text-4xl md:text-6xl font-bold ${currentTheme.colors.text.primary} mb-6`}>
-            <span className="inline-block min-w-[200px] text-left">
+          <h1 className={`text-5xl md:text-7xl font-bold mb-6 ${currentTheme.colors.text.gradient}`}>Prompt Sharing With You</h1>
+          <h2 className={`text-3xl md:text-6xl font-bold ${currentTheme.colors.text.primary} mb-6`}>
+            <span className="inline-block min-w-[200px] text-left" suppressHydrationWarning>
               {typedText}
-              <span className="animate-pulse">|</span>
+              {mounted && <span className="animate-pulse">|</span>}
             </span>
           </h2>
           <p className={`text-xl md:text-2xl ${currentTheme.colors.text.secondary} max-w-3xl mx-auto`}>
-            探索、複製、創造最佳的 AI Prompt。零後端維護的開源分享平台。
+          Explore, copy, feel free to change it into a prompt that suits you.
           </p>
         </div>
       </div>

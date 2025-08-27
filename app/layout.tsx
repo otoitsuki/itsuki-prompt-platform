@@ -5,9 +5,9 @@ import { GeistMono } from "geist/font/mono"
 import "./globals.css"
 
 export const metadata: Metadata = {
-  title: "v0 App",
-  description: "Created with v0",
-  generator: "v0.app",
+  title: "Prompt Sharing With You",
+  description: "Explore, copy, feel free to change it into a prompt that suits you.",
+  generator: "Itsuki Lin",
 }
 
 export default function RootLayout({
