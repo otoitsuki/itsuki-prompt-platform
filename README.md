@@ -21,22 +21,22 @@
   - pnpm 10+
 
 - **安裝與啟動（fish）**：
-```fish
+\`\`\`fish
 pnpm install
 pnpm dev
-```
+\`\`\`
 啟動後前往 `http://localhost:3000`。
 
 - **建置與啟動（Production）**：
-```fish
+\`\`\`fish
 pnpm build
 pnpm start
-```
+\`\`\`
 
 - **程式碼檢查**：
-```fish
+\`\`\`fish
 pnpm lint
-```
+\`\`\`
 
 ### NPM Scripts
 - `dev`：啟動開發伺服器
@@ -56,7 +56,7 @@ pnpm lint
 - `rating`：可選（number）
 - `usage_count`：可選（number）
 
-```md
+\`\`\`md
 ---
 title: "示範 Prompt"
 categories: ["設計", "UX"]
@@ -70,7 +70,4 @@ usage_count: 123
 ---
 
 實際的 Prompt 內容從這裡開始，支援一般 Markdown 語法。
-```
-
-
-
+\`\`\`
