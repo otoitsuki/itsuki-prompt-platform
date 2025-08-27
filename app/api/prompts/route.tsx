@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server"
 import { getPromptsFromFiles } from "@/lib/prompts-server"
 
+export const runtime = "nodejs"
+
 export async function GET() {
   try {
     // 從檔案系統讀取完整的 markdown 內容

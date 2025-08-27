@@ -26,6 +26,10 @@ export function HomePage() {
   const fetchPrompts = async () => {
     try {
       const response = await fetch("/api/prompts")
+      if (!response.ok) {
+        const message = await response.text()
+        throw new Error(`Failed to fetch prompts: ${response.status} ${message}`)
+      }
       const data = await response.json()
       setPrompts(data)
       setFilteredPrompts(data)
