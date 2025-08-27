@@ -37,6 +37,22 @@ export function HomePage() {
     }
   }
 
+  // 監聽分類變化並過濾 prompts
+  useEffect(() => {
+    if (selectedCategories.length === 0) {
+      // 沒有選中分類時，顯示所有 prompts
+      setFilteredPrompts(prompts)
+    } else {
+      // 有選中分類時，過濾出包含任一選中分類的 prompts
+      const filtered = prompts.filter((prompt) =>
+        selectedCategories.some((category) =>
+          prompt.frontmatter.categories?.includes(category)
+        )
+      )
+      setFilteredPrompts(filtered)
+    }
+  }, [selectedCategories, prompts])
+
   const handleCategoryChange = (categories: string[]) => {
     setSelectedCategories(categories)
   }
